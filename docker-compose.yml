@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:15
+    container_name: neonwave-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: neonwave
+      POSTGRES_PASSWORD: neonwave_secret
+      POSTGRES_DB: neonwave
+    ports:
+      - "5434:5432"
+    volumes:
+      - neonwave_pgdata:/var/lib/postgresql/data
+
+volumes:
+  neonwave_pgdata:
